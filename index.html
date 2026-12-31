@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ASM Gestão Clínica – REVARA Pro · Teste</title>
+<title>ASM Gestão Clínica – REVARA Pro</title>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -1484,7 +1484,7 @@ td{padding:13px 14px}
       
       <!-- MELHORIAS-EXAMES-START -->
       <div id="patientTabExames" class="patient-modal-content">
-        <div class="exam-drop"><h3 style="margin:0 0 8px">Exames e laudos do paciente</h3><p style="color:#66788c">Imagem, foto do exame ou PDF de ressonância, tomografia e laudos. Nesta etapa, o arquivo fica neste aparelho; a sincronização em nuvem entra após a prova do Storage.</p><label class="btn btn-primary" for="patientExamInput" style="display:inline-block;cursor:pointer">Anexar do celular</label><input type="file" id="patientExamInput" accept="image/*,application/pdf" multiple style="display:none" onchange="addPatientExams(event)"><p style="font-size:12px;color:#66788c;margin-top:10px">Teste isolado: guardado neste navegador, sem tocar produção. Na versão real, arquivo vai ao Firebase Storage e só metadados ao banco.</p></div>
+        <div class="exam-drop"><h3 style="margin:0 0 8px">Exames e laudos do paciente</h3><p style="color:#66788c">Imagem, foto do exame ou PDF de ressonância, tomografia e laudos. Nesta etapa, o arquivo fica neste aparelho; a sincronização em nuvem entra após a prova do Storage.</p><label class="btn btn-primary" for="patientExamInput" style="display:inline-block;cursor:pointer">Anexar do celular</label><input type="file" id="patientExamInput" accept="image/*,application/pdf" multiple style="display:none" onchange="addPatientExams(event)"><p style="font-size:12px;color:#66788c;margin-top:10px">Guardado neste aparelho. A sincronização em nuvem entra após a prova do Storage.</p></div>
         <div id="patientExamsList"></div>
       </div>
       <!-- MELHORIAS-EXAMES-END -->
@@ -5818,7 +5818,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
 <!-- SUAVE-REVARA-JS-START -->
 <script>
-function preencherPinTeste(){currentPin='1234';updatePinDisplay();var e=document.getElementById('pinError');if(e)e.style.display='none';}
 </script>
 <!-- SUAVE-REVARA-JS-END -->
 
