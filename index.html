@@ -662,6 +662,73 @@ td{padding:13px 14px}
 .rev-receita-steps{background:#0a2342;color:#fff;border-radius:18px;padding:16px 18px;margin-top:16px}.rev-receita-steps li{margin:7px 0;line-height:1.45}.rev-receita-steps a{color:#f6d365;font-weight:800}
 @media(max-width:760px){.rev-receita{padding:16px}.rev-receita-row{grid-template-columns:auto 1fr}.rev-receita-row>*{min-width:0}.rev-receita-actions button{width:100%}}
 </style>
+<style>
+/* REVARA_BOTOES_PADRAO_V1 — um padrao so de botao em todas as abas.
+   Primario azul-marinho/borda dourada; secundario/PDF branco azul-marinho;
+   verde suave so WhatsApp/confirmar; vermelho suave so excluir/sair;
+   dourado so aviso. Nada de roxo, verde neon ou cinza antigo. */
+:root{--btn-navy:linear-gradient(180deg,#14335f,#0a2144);--btn-gold:#c9a227;
+--btn-line:#d7e1ec;--btn-ink:#0a2342;--btn-green:#16794c;--btn-red:#b42318}
+button,.btn,label.btn,a.rev-venda-btn,input[type=button],input[type=submit]{
+  font-family:inherit!important;font-weight:650!important;letter-spacing:-.01em!important;
+  min-height:44px;border-radius:14px!important;cursor:pointer;
+  transition:transform .12s ease,box-shadow .18s ease,background .18s ease,border-color .18s ease!important}
+button:active,.btn:active{transform:scale(.98)}
+button:focus-visible,.btn:focus-visible{outline:3px solid rgba(201,162,39,.55)!important;outline-offset:2px}
+button:disabled,.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+/* primario */
+.btn-primary,.btn-save-patient,.login-btn,.admin-login-btn,.rev-doc-btn,.rev-plus-btn,
+.rev-billing .rev-billing-btn,.btn-view-all{
+  background:var(--btn-navy)!important;color:#fff!important;
+  border:1px solid rgba(201,162,39,.65)!important;box-shadow:0 6px 16px rgba(10,35,66,.18)!important}
+.btn-primary:hover,.btn-save-patient:hover,.login-btn:hover,.rev-doc-btn:hover,.rev-plus-btn:hover{
+  box-shadow:0 8px 20px rgba(10,35,66,.24)!important}
+/* secundario, PDF, Excel, admin: branco azul-marinho, sem cor antiga */
+.btn,.btn-secondary,.btn-pdf,.btn-excel,.btn-admin,.rev-doc-btn.soft,.rev-plus-btn.soft,
+.rev-venda-btn,.rev-delete-btn,.session-btn,.view-toggle button{
+  background:#fff!important;color:var(--btn-ink)!important;
+  border:1.5px solid var(--btn-line)!important;box-shadow:0 3px 10px rgba(10,35,66,.06)!important}
+.btn-pdf,.btn-excel{border-color:rgba(201,162,39,.65)!important}
+.btn:hover,.btn-pdf:hover,.btn-excel:hover,.rev-venda-btn:hover,.rev-plus-btn.soft:hover,.rev-doc-btn.soft:hover{
+  border-color:var(--btn-gold)!important;background:#fdf8e7!important;color:var(--btn-ink)!important}
+/* dourado: aviso e destaque pontual, sempre texto azul-marinho */
+.btn-warning,.rev-doc-btn.gold,.rev-plus-btn.gold{
+  background:linear-gradient(135deg,#f2c14e,#e8a93d)!important;color:#173a5e!important;
+  border:1px solid rgba(201,162,39,.8)!important;box-shadow:0 6px 16px rgba(201,162,39,.28)!important}
+/* verde suave: confirmar e WhatsApp */
+.btn-success,.btn-whatsapp,.btn-whatsapp-small,.rev-plus-btn.green,.rev-venda-btn.wa,.rev-received-btn{
+  background:var(--btn-green)!important;color:#fff!important;border:1px solid var(--btn-green)!important;
+  box-shadow:0 6px 16px rgba(22,121,76,.22)!important}
+.btn-success:hover,.btn-whatsapp:hover,.rev-venda-btn.wa:hover{background:#12663f!important;color:#fff!important}
+/* vermelho suave: excluir, sair, tirar */
+.btn-danger,.btn-delete-patient,.delete-patient-btn,.delete-btn,.rev-plus-btn.red,.rev-venda-btn.red,
+.user-bar .rev-user-btn.rev-logout{
+  background:#fff5f4!important;color:var(--btn-red)!important;border:1.5px solid #f3d2cf!important;box-shadow:none!important}
+.btn-danger:hover,.btn-delete-patient:hover,.rev-plus-btn.red:hover{background:#fdecea!important;color:var(--btn-red)!important}
+/* Visao Geral e usuario: mesmo padrao */
+.rev-dash-btn{background:#fff!important;color:var(--btn-ink)!important;border:1px solid rgba(201,162,39,.55)!important}
+.rev-dash-btn.active,.rev-venda-btn.navy{background:var(--btn-navy)!important;color:#fff!important}
+.user-bar .rev-user-btn{background:#eef3f8!important;color:var(--btn-ink)!important;border:1.5px solid var(--btn-line)!important;border-radius:999px!important;min-height:40px}
+/* abas, sessoes e seletores */
+.session-btn.active,.view-toggle button.active,.patient-modal-tab.active,.patient-tab-btn.active{
+  background:var(--btn-navy)!important;color:#fff!important;border-color:rgba(201,162,39,.65)!important}
+.tab{border-radius:14px!important;font-weight:650!important}
+/* fechar: circulo suave igual em todos os modais */
+.close-btn{width:40px;height:40px;min-height:40px;border-radius:50%!important;background:#eef1f7!important;
+  color:var(--btn-ink)!important;border:1px solid var(--btn-line)!important;font-size:18px!important;box-shadow:none!important}
+/* portal do paciente: Sim/Nao/Reagendamos suaves e padronizados */
+.rev-portal-mark button{border-radius:14px!important;min-height:48px;font-weight:700!important;border:1.5px solid var(--btn-line)!important}
+.rev-portal-mark button.sim{background:#e7f4ec!important;color:#12663f!important;border-color:#bfe3cf!important}
+.rev-portal-mark button.nao{background:#fff5f4!important;color:var(--btn-red)!important;border-color:#f3d2cf!important}
+.rev-portal-mark button.reag{background:#fdf3d7!important;color:#7a5b00!important;border-color:#ecd28a!important}
+/* agenda: mesmo padrao, sem excecao antiga */
+#agenda .btn,#agenda .view-toggle button,.appointment button,#cancelRecurrenceModal .btn{
+  background:#fff!important;color:var(--btn-ink)!important;border:1.5px solid rgba(201,162,39,.65)!important}
+#agenda .btn-primary,#cancelRecurrenceModal .btn-primary{background:var(--btn-navy)!important;color:#fff!important}
+#agenda .btn-success,#cancelRecurrenceModal .btn-success{background:var(--btn-green)!important;color:#fff!important}
+#agenda .btn-danger,#cancelRecurrenceModal .btn-danger{background:#fff5f4!important;color:var(--btn-red)!important;border-color:#f3d2cf!important}
+@media (prefers-reduced-motion:reduce){button,.btn{transition:none!important}}
+</style>
 </head>
 <body>
 
@@ -1246,8 +1313,8 @@ td{padding:13px 14px}
       <div style="margin-bottom:20px;display:flex;gap:10px;flex-wrap:wrap">
         <button class="btn btn-pdf" onclick="generateMonthlyReportPDF()">📕 Gerar PDF do Relatório</button>
         <button class="btn btn-excel" onclick="exportPatientReportExcel()">📊 Excel Atendimentos</button>
-        <button class="btn btn-pdf" onclick="generatePatientAppointmentsReportPDF()" style="background:#805ad5">📋 PDF Atendimentos por Paciente</button>
-        <button class="btn btn-success" onclick="generateProductivityReportPDF()" style="background:#38a169">📈 PDF Produtividade</button>
+        <button class="btn btn-pdf" onclick="generatePatientAppointmentsReportPDF()">📋 PDF Atendimentos por Paciente</button>
+        <button class="btn btn-pdf" onclick="generateProductivityReportPDF()">📈 PDF Produtividade</button>
       </div>
 
 <table>
@@ -1583,7 +1650,7 @@ td{padding:13px 14px}
         </div>
         <div class="evolution-actions">
           <button class="btn btn-primary" onclick="addEvolution()">💾 Salvar Evolução</button>
-          <button class="btn" onclick="clearEvolutionForm()" style="background:#718096;color:white">🧹 Limpar</button>
+          <button class="btn btn-secondary" onclick="clearEvolutionForm()">🧹 Limpar</button>
           <button class="btn btn-pdf" onclick="generateEvolutionsPDF()">📄 Gerar PDF das Evoluções</button>
         </div>
         <div id="evolutionsList" class="evolution-list"></div>
@@ -1615,14 +1682,14 @@ td{padding:13px 14px}
             <button class="btn btn-primary" onclick="copyReport()">📋 Copiar Texto</button>
             <button class="btn btn-whatsapp" onclick="sendReportWhatsApp()">📱 WhatsApp</button>
             <button class="btn btn-pdf" onclick="generatePDFReport()">📕 Gerar PDF</button>
-            <button class="btn btn-pdf" onclick="generatePatientAppointmentsPDF()" style="background:#805ad5">📋 PDF Agendamentos</button>
+            <button class="btn btn-pdf" onclick="generatePatientAppointmentsPDF()">📋 PDF Agendamentos</button>
           </div>
         </div>
       </div>
       
       <div class="modal-footer-actions">
         <button class="btn-delete-patient" id="btnDeletePatient" onclick="deletePatient()" style="display:none">🗑 Excluir Paciente</button>
-        <button class="btn" id="btnArchivePatient" onclick="toggleArchiveCurrentPatient()" style="display:none;background:#eef2f7;color:#173a5e;border:1.5px solid #d7e1ec">🗂️ Arquivar</button>
+        <button class="btn" id="btnArchivePatient" onclick="toggleArchiveCurrentPatient()" style="display:none">🗂️ Arquivar</button>
         <button class="btn-save-patient" onclick="savePatient()">💾 Salvar Paciente</button>
       </div>
     </div>
@@ -7349,11 +7416,12 @@ document.addEventListener('DOMContentLoaded', function() {
      '<h4>✍️ Criar atividade própria</h4>'+
      '<div class="rev-plus-grid"><label>Atividade<input id="revHomeName" placeholder="Ex.: ponte"></label><label>Dose / frequência<input id="revHomeDose" placeholder="Ex.: 3x de 10, todo dia"></label><label>Como fazer<input id="revHomeHow" placeholder="Linguagem simples para o paciente"></label><label>Referência (ciência)<input id="revHomeRef" placeholder="Ex.: diretriz, guia, estudo"></label></div>'+
      '<button class="rev-plus-btn gold" onclick="revAddHomeExercise()">Adicionar atividade</button><div id="revHomeList"></div></div>'+
-     '<div class="rev-plus"><h3>🌻 Portal do paciente</h3><p>Um link só dele, aqui dentro do REVARA — sem painel externo: vê próximos atendimentos e marca <strong>Sim, fui / Não fui / Reagendamos</strong>, vê pacote, recibos e cuidados em casa, e assina o consentimento. Se você colar o link de um plano de tratamento, ele aparece como extra. Todo pedido chega na Visão Geral e aqui na ficha para você aprovar — nada muda sozinho na sua agenda.</p>'+
-     '<div class="rev-plus-grid"><label>Link do plano de tratamento (opcional, extra)<input id="revPortalPlanUrl" placeholder="Se tiver um plano, cole o link — o portal funciona sem ele"></label></div>'+
+     '<div class="rev-plus"><h3>🌻 Portal do paciente</h3><p>O REVARA <strong>gera um link só deste paciente</strong> — sem painel externo: ele vê próximos atendimentos e marca <strong>Sim, fui / Não fui / Reagendamos</strong>, vê pacote, recibos e cuidados em casa, e assina o consentimento. Todo pedido chega na Visão Geral e aqui na ficha para você aprovar — nada muda sozinho na sua agenda.</p>'+
+     '<p><strong>Não confunda:</strong> o link do portal é o que o botão abaixo gera. O campo seguinte é outra coisa — só serve se você <strong>já tiver um plano de tratamento pronto</strong> (por exemplo, o plano que você manda para o paciente) e quiser colar o link dele aqui para aparecer como extra dentro do portal. Sem plano nenhum, o portal funciona do mesmo jeito.</p>'+
+     '<div class="rev-plus-grid"><label>Link do plano de tratamento do paciente (opcional)<input id="revPortalPlanUrl" placeholder="Cole aqui somente se já tiver um plano pronto"></label></div>'+
      '<div id="revPortalStatus"></div>'+
-     '<button class="rev-plus-btn gold" onclick="revEnablePortal()">Criar / atualizar portal</button>'+
-     '<button class="rev-plus-btn soft" onclick="revCopyPortalLink()">Copiar link</button>'+
+     '<button class="rev-plus-btn gold" onclick="revEnablePortal()">Gerar link do portal</button>'+
+     '<button class="rev-plus-btn soft" onclick="revCopyPortalLink()">Copiar link do portal</button>'+
      '<button class="rev-plus-btn green" onclick="revSendPortalWhatsApp()">Enviar no WhatsApp</button>'+
      '<div id="revPortalRequests"></div></div>';
      const footer=modal.querySelector('.modal-footer-actions');footer.parentNode.insertBefore(content,footer);
@@ -8311,7 +8379,7 @@ tbody tr:hover{background:#f7f9fd}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{body{background:#fff!important}.section{box-shadow:none!important;border:none!important}}
 </style>
-<script>window.REVARA_BUILD="2026-12-31-pwa-tela-inicio-28";</script>
+<script>window.REVARA_BUILD="2026-12-31-botoes-padrao-29";</script>
 <script>/* REVARA_PWA_TELA_INICIO_V1 — Andresa 31/12: REVARA na tela de inicio como aplicativo */
 (function(){
   var KEY='revara_pwa_banner_dispensado_em';
