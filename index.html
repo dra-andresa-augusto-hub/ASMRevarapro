@@ -8378,7 +8378,7 @@ tbody tr:hover{background:#f7f9fd}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{body{background:#fff!important}.section{box-shadow:none!important;border:none!important}}
 </style>
-<script>window.REVARA_BUILD="2026-12-31-texto-curto-portal-31";</script>
+<script>window.REVARA_BUILD="2026-12-31-trocar-usuario-zindex-32";</script>
 <script>/* REVARA_PWA_TELA_INICIO_V1 — Andresa 31/12: REVARA na tela de inicio como aplicativo */
 (function(){
   var KEY='revara_pwa_banner_dispensado_em';
@@ -8441,5 +8441,15 @@ tbody tr:hover{background:#f7f9fd}
   else setTimeout(window.revaraMostrarInstalar,1200);
 })();
 </script>
+<style>/* REVARA_TROCAR_USUARIO_ZINDEX_V1 — menu trocar usuario acima das telas principais (celular e computador) */
+.user-bar{position:relative!important;z-index:900!important;overflow:visible!important}
+.user-dropdown{position:relative!important;z-index:901!important}
+.user-dropdown-content{z-index:1001!important;max-height:min(70dvh,560px);overflow-y:auto!important;-webkit-overflow-scrolling:touch}
+@media(max-width:560px){.user-dropdown-content{left:0;right:auto;min-width:min(288px,calc(100vw - 48px));width:min(288px,calc(100vw - 48px))}}
+/* escala unica de camadas: nav 120 < banner 300 < user-bar 900 < menu 1001 < modal 5000 < toast 6000 */
+.modal{z-index:5000!important}
+#revaraPwaBanner{z-index:300!important}
+.rev-fin-toast{z-index:6000!important}
+</style>
 </body>
 </html>
